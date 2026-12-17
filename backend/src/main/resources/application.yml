@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: portfolio-api
+  datasource:
+    url: ${DATABASE_URL:jdbc:h2:file:./data/portfolio}
+    username: ${DATABASE_USER:sa}
+    password: ${DATABASE_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  h2:
+    console:
+      enabled: false
+
+server:
+  port: ${PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+portfolio:
+  # Comma-separated list of sites allowed to call this API from a browser
+  allowed-origins: ${ALLOWED_ORIGINS:http://localhost:5173}
+  contact:
+    max-messages: 5
+    window: 10m

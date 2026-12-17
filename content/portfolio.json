@@ -1,0 +1,198 @@
+{
+  "profile": {
+    "sample": true,
+    "name": "Ira Venn",
+    "role": "Full-stack developer",
+    "headline": "I build the software people lean on when the numbers have to be right.",
+    "location": "Pune, India",
+    "availability": "Open to full-time roles from March 2027",
+    "email": "ira@example.com",
+    "bio": [
+      "I work across Java services and React interfaces, mostly on systems where a wrong answer is worse than a slow one: payments, schedules, inspections. I like being responsible for a feature from the database table to the button that uses it.",
+      "I started out fixing reports for an accounts team, sitting two desks from the people who read them. That is still how I prefer to work. I watch someone do the job first, then I write the code.",
+      "Away from work I restore second-hand books, which is slow, careful and mostly glue. It has made me better at refactoring."
+    ],
+    "principles": [
+      { "title": "Make the wrong state hard to reach", "body": "Types, constraints and database rules catch more than code review does. I put the rule where it cannot be skipped." },
+      { "title": "Write the failure message first", "body": "If I can't explain to a person what went wrong, I don't understand the feature yet." },
+      { "title": "Leave it easier to delete", "body": "Most code gets replaced. Small modules with plain edges make that a quiet afternoon instead of a project." }
+    ],
+    "links": [
+      { "label": "GitHub", "url": "https://example.com/github" },
+      { "label": "LinkedIn", "url": "https://example.com/linkedin" },
+      { "label": "Résumé", "url": "https://example.com/resume" }
+    ]
+  },
+  "projects": [
+    {
+      "slug": "ledgerline",
+      "title": "Ledgerline",
+      "tagline": "Finds the payment that doesn't match, and says why",
+      "year": "2025",
+      "role": "Lead developer, team of three",
+      "summary": "A reconciliation tool for small payment teams. It compares bank files with internal records every morning and leaves people with only the exceptions to look at.",
+      "problem": "The operations team matched about 9,000 transactions a day in spreadsheets. Most rows agreed. The few that didn't were hidden among them, and finding one could take until lunch.",
+      "approach": [
+        "Stored every entry as an append-only, double-entry record, so the history of a correction is never lost.",
+        "Matched in passes, from exact reference down to amount and date window, and recorded which rule made each match.",
+        "Designed the screen around the exceptions queue. Matched rows are one click away but never in the way."
+      ],
+      "outcome": "The morning check went from about three hours to twenty minutes, and auditors now use the match history directly.",
+      "stack": ["Java", "Spring Boot", "PostgreSQL", "React", "TypeScript"],
+      "logo": "java",
+      "repoUrl": "https://example.com/ledgerline",
+      "liveUrl": null,
+      "snippet": {
+        "filename": "MatchPass.java",
+        "language": "java",
+        "code": "/** Runs rules from strictest to loosest; the first hit wins. */\npublic Optional<Match> match(BankLine line, Ledger ledger) {\n    for (MatchRule rule : rules) {\n        List<Entry> found = rule.candidates(line, ledger);\n\n        // Two candidates is a question for a person, not a guess.\n        if (found.size() == 1) {\n            return Optional.of(new Match(line, found.getFirst(), rule.name()));\n        }\n    }\n    return Optional.empty();\n}"
+      }
+    },
+    {
+      "slug": "tidewatch",
+      "title": "Tidewatch",
+      "tagline": "One shared board for a harbour's berths and tides",
+      "year": "2024",
+      "role": "Full-stack developer",
+      "summary": "A live scheduling board that shows which vessels fit which berth at which tide. Harbour staff move a booking and everyone sees it at once.",
+      "problem": "Berth plans lived on a whiteboard and tide tables in a binder. When a vessel ran late, three people redid the same arithmetic over the radio.",
+      "approach": [
+        "Combined the tide curve and vessel draught into one picture, so an unsafe slot simply looks closed.",
+        "Sent changes over WebSockets with a version number, and asked the second editor to choose when two edits collided.",
+        "Tested it on a tablet in bright daylight, then doubled the size of nearly everything."
+      ],
+      "outcome": "The whiteboard came down after the first month. Late arrivals are now replanned in one move instead of a round of calls.",
+      "stack": ["TypeScript", "React", "Node.js", "Redis", "Docker"],
+      "logo": "typescript",
+      "repoUrl": "https://example.com/tidewatch",
+      "liveUrl": "https://example.com/tidewatch-demo",
+      "snippet": {
+        "filename": "clearance.ts",
+        "language": "typescript",
+        "code": "/** Minutes in a slot where the vessel would touch bottom. */\nexport function unsafeMinutes(slot: Slot, vessel: Vessel, tide: TideCurve) {\n  const needed = vessel.draught + SAFETY_MARGIN_M;\n\n  return tide\n    .between(slot.start, slot.end)\n    .filter((point) => slot.berth.depth + point.height < needed)\n    .map((point) => point.minute);\n}"
+      }
+    },
+    {
+      "slug": "fieldnote",
+      "title": "Fieldnote",
+      "tagline": "Site inspections that survive a lost signal",
+      "year": "2023",
+      "role": "Frontend developer",
+      "summary": "An offline-first inspection app for building surveyors. Photos, notes and signatures are saved on the device and sent when a connection returns.",
+      "problem": "Surveyors work in basements and lift shafts. The previous app lost a form whenever the signal dropped, so people carried paper as a backup and typed everything twice.",
+      "approach": [
+        "Treated the device as the source of truth and the server as a copy that catches up.",
+        "Queued each change as its own small operation, so a failed photo never blocks a finished form.",
+        "Showed plainly what has been sent and what is waiting, because trust was the real problem."
+      ],
+      "outcome": "Paper backups stopped within two weeks. No inspection has been lost since release.",
+      "stack": ["React", "TypeScript", "SQLite", "GraphQL"],
+      "logo": "react",
+      "repoUrl": "https://example.com/fieldnote",
+      "liveUrl": null,
+      "snippet": {
+        "filename": "useOutbox.tsx",
+        "language": "typescript",
+        "code": "export function useOutbox() {\n  const online = useOnline();\n  const pending = useLiveQuery(() => db.outbox.orderBy(\"createdAt\"));\n\n  useEffect(() => {\n    if (!online || pending.length === 0) return;\n    // One at a time: order matters more than speed here.\n    void sendNext(pending[0]);\n  }, [online, pending]);\n\n  return { waiting: pending.length, online };\n}"
+      }
+    },
+    {
+      "slug": "planreader",
+      "title": "Planreader",
+      "tagline": "Explains a slow SQL query in plain sentences",
+      "year": "2023",
+      "role": "Author, open source",
+      "summary": "A command-line tool that reads a PostgreSQL query plan and describes the slowest step, the likely cause and what to try next.",
+      "problem": "Query plans hold the answer, but reading one is a skill most teams keep in a single person's head. That person goes on holiday.",
+      "approach": [
+        "Parsed the JSON plan and ranked steps by their own time, not the total that includes their children.",
+        "Wrote each finding as a sentence with the table, the row counts and one suggestion.",
+        "Kept a folder of real plans as test cases, so a new rule can't quietly break an old explanation."
+      ],
+      "outcome": "I wrote it for my own team. It now runs in our pull request checks and flags queries before they reach production.",
+      "stack": ["Python", "PostgreSQL", "GitHub Actions"],
+      "logo": "python",
+      "repoUrl": "https://example.com/planreader",
+      "liveUrl": null,
+      "snippet": {
+        "filename": "explain.py",
+        "language": "python",
+        "code": "def own_time(node: Node) -> float:\n    \"\"\"Time spent in this step, without its children.\"\"\"\n    return node.total_ms - sum(child.total_ms for child in node.children)\n\n\ndef slowest(plan: Node) -> Finding:\n    step = max(plan.walk(), key=own_time)\n    if step.is_seq_scan and step.rows_removed > step.rows * 10:\n        return Finding(step, \"Reads far more rows than it keeps. Try an index.\")\n    return Finding(step, describe(step))"
+      }
+    }
+  ],
+  "experience": [
+    {
+      "company": "Northgate Payments",
+      "role": "Senior software developer",
+      "start": "2024",
+      "end": "Present",
+      "summary": "I own the reconciliation and settlement services, and the screens the operations team uses with them.",
+      "highlights": [
+        "Led the Ledgerline rebuild from first interview to daily use.",
+        "Split settlement out of a shared codebase, so it ships on its own schedule.",
+        "Mentor two developers and run the weekly design review."
+      ]
+    },
+    {
+      "company": "Harbour & Field",
+      "role": "Full-stack developer",
+      "start": "2021",
+      "end": "2024",
+      "summary": "A small studio building tools for people who don't work at desks. I worked on Tidewatch and Fieldnote.",
+      "highlights": [
+        "Built the offline sync used across three client apps.",
+        "Set up the shared component library and its accessibility checks.",
+        "Ran on-site research days with harbour staff and surveyors."
+      ]
+    },
+    {
+      "company": "Kestrel Accounts",
+      "role": "Software developer",
+      "start": "2019",
+      "end": "2021",
+      "summary": "My first developer job, on internal reporting tools for an accounts team.",
+      "highlights": [
+        "Replaced nightly spreadsheet exports with live reports.",
+        "Wrote the first automated tests the reporting system had."
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "group": "Languages",
+      "items": [
+        { "name": "Java", "logo": "java", "note": "Services and batch work, daily since 2019" },
+        { "name": "TypeScript", "logo": "typescript", "note": "My default for anything in a browser" },
+        { "name": "Python", "logo": "python", "note": "Tools, scripts and data clean-up" }
+      ]
+    },
+    {
+      "group": "Interface",
+      "items": [
+        { "name": "React", "logo": "react", "note": "Component design, performance, accessibility" },
+        { "name": "Redux", "logo": "redux", "note": "For client state that outlives a page" },
+        { "name": "Tailwind CSS", "logo": "tailwindcss", "note": "Design tokens and layout" }
+      ]
+    },
+    {
+      "group": "Services and data",
+      "items": [
+        { "name": "Spring Boot", "logo": "spring", "note": "REST APIs, scheduling, security" },
+        { "name": "Node.js", "logo": "nodejs", "note": "Real-time services" },
+        { "name": "GraphQL", "logo": "graphql", "note": "Where clients need different shapes" },
+        { "name": "PostgreSQL", "logo": "postgresql", "note": "Schema design and query tuning" },
+        { "name": "SQLite", "logo": "sqlite", "note": "On-device storage" },
+        { "name": "Redis", "logo": "redis", "note": "Caching and publish/subscribe" }
+      ]
+    },
+    {
+      "group": "Delivery",
+      "items": [
+        { "name": "Docker", "logo": "docker", "note": "Same environment everywhere" },
+        { "name": "GitHub Actions", "logo": "githubactions", "note": "Build, test and release" },
+        { "name": "Git", "logo": "git", "note": "Small commits, clear messages" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# Local only: read contact messages at http://localhost:8080/h2-console
+spring:
+  h2:
+    console:
+      enabled: true

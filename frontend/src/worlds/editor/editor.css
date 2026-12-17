@@ -1,0 +1,62 @@
+@layer components {
+  .editor-room {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+    height: 100vh;
+    height: 100dvh;
+    /* Keeps clear of notches and the home bar */
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    background: var(--chrome);
+    font-family: var(--ui-face);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    scrollbar-color: #4a4a4a transparent;
+  }
+
+  .code-line {
+    display: grid;
+    grid-template-columns: 3.25rem minmax(0, 1fr);
+  }
+  .code-line > :first-child {
+    padding-right: 1.25rem;
+    text-align: right;
+    color: #8a8a8a;
+    user-select: none;
+  }
+  .code-line:hover {
+    background: rgb(255 255 255 / 0.035);
+  }
+
+  .editor-link {
+    color: #4daafc;
+  }
+  .editor-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+.tok-comment {
+  color: var(--code-comment);
+}
+.tok-string {
+  color: var(--code-string);
+}
+.tok-number {
+  color: var(--code-number);
+}
+.tok-keyword {
+  color: var(--code-keyword);
+}
+.tok-control {
+  color: var(--code-control);
+}
+.tok-type {
+  color: var(--code-type);
+}
+.tok-call {
+  color: var(--code-call);
+}
+.tok-key {
+  color: var(--code-key);
+}

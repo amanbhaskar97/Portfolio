@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Portfolio of Ira Venn, a full-stack developer working in Java and React." />
+    <title>Ira Venn, full-stack developer</title>
+    <script>
+      // Runs before first paint, so the page never flashes the wrong theme.
+      ;(function () {
+        var world
+        try {
+          world = localStorage.getItem('world')
+        } catch (e) {}
+        if (world !== 'book' && world !== 'editor') {
+          world = matchMedia('(prefers-color-scheme: dark)').matches ? 'editor' : 'book'
+        }
+        document.documentElement.dataset.world = world
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
