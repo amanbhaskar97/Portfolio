@@ -3,86 +3,46 @@
 
 @import 'tailwindcss';
 @import 'tw-animate-css';
-@import '@fontsource-variable/literata/opsz.css';
-@import '@fontsource-variable/literata/opsz-italic.css';
-@import '@fontsource-variable/cascadia-code/wght.css';
-@import './worlds/transitions.css';
-@import './worlds/book/book.css';
-@import './worlds/editor/editor.css';
+@import '@fontsource-variable/inter-tight/wght.css';
+@import './site/studio.css';
 
-@custom-variant dark (&:is([data-world='editor'] *));
-/* A phone held sideways: too little height for extra bars */
-@custom-variant short (@media (max-height: 500px));
+/* The site is light only. ShadCN's dark: styles stay off, even when the device is in dark mode. */
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --book-face: 'Literata Variable', Georgia, serif;
-  --code-face: 'Cascadia Code Variable', Consolas, monospace;
-  --ui-face: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
-}
+  --studio-face: 'Inter Tight Variable', 'Segoe UI', system-ui, sans-serif;
+  --code-face: ui-monospace, 'Cascadia Code', Consolas, Menlo, monospace;
 
-[data-world='book'] {
   color-scheme: light;
-  --page: #f7e09a;
-  --page-shade: #e7cd83;
-  --page-edge: #ddbf6b;
-  --cloth: #1f4d4a;
-  --ribbon: #a81e2b;
-  --foil: #c9982e;
+  --forest: #063826;
+  --forest-deep: #04241a;
+  --leaf: #0f6b47;
+  --lime: #d9f26b;
+  --lime-soft: #eef9c2;
+  --ink: #0b2a1f;
 
-  --radius: 2px;
-  --background: var(--page);
-  --foreground: #2a2118;
-  --popover: #f8e9b8;
-  --popover-foreground: #2a2118;
-  --primary: var(--cloth);
-  --primary-foreground: #fbeec4;
-  --secondary: var(--page-shade);
-  --secondary-foreground: #2a2118;
-  --muted: var(--page-shade);
-  --muted-foreground: #5a4626;
-  --accent: var(--page-shade);
-  --accent-foreground: #2a2118;
-  --destructive: #971522;
-  --border: #b8974a;
-  --input: #7d6433;
-  --ring: var(--cloth);
-}
-
-[data-world='editor'] {
-  color-scheme: dark;
-  --radius: 4px;
-  --background: #1f1f1f;
-  --foreground: #cccccc;
-  --popover: #222222;
-  --popover-foreground: #cccccc;
-  --primary: #0078d4;
+  --radius: 0.875rem;
+  --background: #ffffff;
+  --foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --primary: var(--leaf);
   --primary-foreground: #ffffff;
-  --secondary: #313131;
-  --secondary-foreground: #cccccc;
-  --muted: #2b2b2b;
-  --muted-foreground: #9d9d9d;
-  --accent: #04395e;
-  --accent-foreground: #ffffff;
-  --destructive: #f48771;
-  --border: #2b2b2b;
-  --input: #6b6b6b;
-  --ring: #2899f5;
-
-  --chrome: #181818;
-  --code-comment: #6a9955;
-  --code-string: #ce9178;
-  --code-number: #b5cea8;
-  --code-keyword: #569cd6;
-  --code-control: #c586c0;
-  --code-type: #4ec9b0;
-  --code-call: #dcdcaa;
-  --code-key: #9cdcfe;
+  --secondary: #eef3ef;
+  --secondary-foreground: var(--ink);
+  --muted: #f2f5f3;
+  --muted-foreground: #4b5f56;
+  --accent: #eef3ef;
+  --accent-foreground: var(--ink);
+  --destructive: #b42318;
+  --border: #dfe7e2;
+  --input: #b9c7bf;
+  --ring: var(--leaf);
 }
 
 @theme inline {
-  --font-book: var(--book-face);
+  --font-studio: var(--studio-face);
   --font-code: var(--code-face);
-  --font-ui: var(--ui-face);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-popover: var(--popover);
@@ -99,9 +59,12 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chrome: var(--chrome);
-  --color-ribbon: var(--ribbon);
-  --color-cloth: var(--cloth);
+  --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
+  --color-leaf: var(--leaf);
+  --color-lime: var(--lime);
+  --color-lime-soft: var(--lime-soft);
+  --color-ink: var(--ink);
   --radius-sm: calc(var(--radius) * 0.5);
   --radius-md: var(--radius);
   --radius-lg: calc(var(--radius) * 1.5);
@@ -143,13 +106,11 @@
 @media (pointer: coarse) {
   /* Safari on iPhone and iPad zooms the page when a focused field is under 16px */
   [data-slot='input'],
-  [data-slot='textarea'],
-  [data-slot='command-input'] {
+  [data-slot='textarea'] {
     font-size: max(1rem, 16px);
   }
   /* Larger tap area without moving the text */
-  .ink-link,
-  .editor-link {
+  .studio-link {
     padding-block: 0.375rem;
   }
 }

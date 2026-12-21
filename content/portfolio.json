@@ -1,12 +1,12 @@
 {
   "profile": {
     "sample": true,
-    "name": "Ira Venn",
-    "role": "Full-stack developer",
+    "name": "Aman Bhaskar",
+    "role": "Software Developer",
     "headline": "I build the software people lean on when the numbers have to be right.",
-    "location": "Pune, India",
-    "availability": "Open to full-time roles from March 2027",
-    "email": "ira@example.com",
+    "location": "Noida, India",
+    "availability": "Open to right opportunity",
+    "email": "amanbhaskar2905@gmail.com",
     "bio": [
       "I work across Java services and React interfaces, mostly on systems where a wrong answer is worse than a slow one: payments, schedules, inspections. I like being responsible for a feature from the database table to the button that uses it.",
       "I started out fixing reports for an accounts team, sitting two desks from the people who read them. That is still how I prefer to work. I watch someone do the job first, then I write the code.",
@@ -123,9 +123,9 @@
   ],
   "experience": [
     {
-      "company": "Northgate Payments",
-      "role": "Senior software developer",
-      "start": "2024",
+      "company": "Taisys India",
+      "role": "Assosiate Softwate Engineer",
+      "start": "June 2026",
       "end": "Present",
       "summary": "I own the reconciliation and settlement services, and the screens the operations team uses with them.",
       "highlights": [
@@ -135,26 +135,15 @@
       ]
     },
     {
-      "company": "Harbour & Field",
-      "role": "Full-stack developer",
-      "start": "2021",
-      "end": "2024",
+      "company": "XRam Solutions",
+      "role": "Full Stack Developer",
+      "start": "Jan 2026",
+      "end": "May 2026",
       "summary": "A small studio building tools for people who don't work at desks. I worked on Tidewatch and Fieldnote.",
       "highlights": [
         "Built the offline sync used across three client apps.",
         "Set up the shared component library and its accessibility checks.",
         "Ran on-site research days with harbour staff and surveyors."
-      ]
-    },
-    {
-      "company": "Kestrel Accounts",
-      "role": "Software developer",
-      "start": "2019",
-      "end": "2021",
-      "summary": "My first developer job, on internal reporting tools for an accounts team.",
-      "highlights": [
-        "Replaced nightly spreadsheet exports with live reports.",
-        "Wrote the first automated tests the reporting system had."
       ]
     }
   ],

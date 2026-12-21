@@ -8,6 +8,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import dev.portfolio.api.contact.ContactMessageRepository;
+import dev.portfolio.api.content.ContentService;
+import dev.portfolio.api.content.Portfolio;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,6 +27,7 @@ class ApiTests {
 
     @Autowired MockMvc mvc;
     @Autowired ContactMessageRepository messages;
+    @Autowired ContentService content;
 
     @BeforeEach
     void clear() {
@@ -41,9 +44,11 @@ class ApiTests {
 
     @Test
     void servesOneProjectAndExplainsUnknownOnes() throws Exception {
-        mvc.perform(get("/api/projects/ledgerline"))
+        // Uses whatever is in content/portfolio.json, so editing the content never breaks this test.
+        Portfolio.Project first = content.portfolio().projects().getFirst();
+        mvc.perform(get("/api/projects/" + first.slug()))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.title").value("Ledgerline"));
+                .andExpect(jsonPath("$.title").value(first.title()));
         mvc.perform(get("/api/projects/nope"))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.detail").value("No project is named 'nope'."));

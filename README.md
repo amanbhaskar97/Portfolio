@@ -1,6 +1,6 @@
 # Developer portfolio
 
-One portfolio, two themes. Light is an open book: yellowed pages, a bookshelf behind, and pages that turn. Dark is a VS Code style editor with language logos, file tabs and a command palette. Both show the same content at the same addresses.
+A one-theme portfolio in the style of a product landing page: a white sheet on deep green, lime highlights, a phone mockup of the work and the name set as a giant wordmark.
 
 The developer in it, Ira Venn, is fictional. Replace the sample content before you publish.
 
@@ -30,7 +30,7 @@ Everything on the site comes from [content/portfolio.json](content/portfolio.jso
 - `logo` is the name of a file in `frontend/src/assets/logos`. Add an SVG there for a new one.
 - A skill links to a project when its `name` matches an entry in that project's `stack` exactly.
 - `snippet.language` can be `java`, `typescript` or `python`.
-- Change the name in `<title>` and the description in [frontend/index.html](frontend/index.html) too. Those are what link previews read.
+- The page `<title>` and description that link previews read are filled in from `profile.name`, `role` and `headline` when the site is built. Don't edit them in [frontend/index.html](frontend/index.html).
 
 The site also contains a copy of this file, so the content still appears if the API is down. Rebuild both parts after editing.
 
@@ -71,9 +71,8 @@ Build with `npm run build` (output in `frontend/dist`) and `.\mvnw.cmd package` 
 content/    portfolio.json, the single source of content
 backend/    Java 21, Spring Boot: content API and contact form
 frontend/   React, TypeScript, Vite
-  src/worlds/book/     light theme
-  src/worlds/editor/   dark theme
-  src/features/        theme switching, contact form
+  src/site/            layout, pages and styles
+  src/features/        contact form
   src/api/             Axios client, TanStack Query hooks, Zod checks
 ```
 

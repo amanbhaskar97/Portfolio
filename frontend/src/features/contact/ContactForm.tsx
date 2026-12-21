@@ -7,7 +7,7 @@ import { Textarea } from '@/components/ui/textarea'
 import type { ContactValues } from './schema'
 import type { useContactForm } from './useContactForm'
 
-/** One form for both worlds. Its look comes from each world's tokens. */
+/** The contact form. Its look comes from the theme tokens in index.css. */
 export function ContactForm({ contact }: { contact: ReturnType<typeof useContactForm> }) {
   const { form, submit, isSending, isSent, startAnother, failure } = contact
   const { email } = useProfile()

@@ -1,0 +1,149 @@
+@layer components {
+  .studio-page {
+    background: #fff;
+    font-family: var(--studio-face);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+
+  .studio-display {
+    font-weight: 650;
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  .studio-title {
+    font-weight: 650;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  .studio-nav-link {
+    position: relative;
+    padding-block: 0.5rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+  .studio-nav-link::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0.2rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--leaf);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 200ms ease;
+  }
+  .studio-nav-link:hover::after,
+  .studio-nav-link[aria-current]::after {
+    transform: scaleX(1);
+  }
+
+  .studio-link {
+    font-weight: 550;
+    text-decoration: underline;
+    text-decoration-color: var(--lime);
+    text-decoration-thickness: 0.18em;
+    text-underline-offset: 0.18em;
+  }
+  .studio-link:hover {
+    color: var(--leaf);
+    text-decoration-color: currentColor;
+  }
+
+  /* Marker pen over a phrase */
+  .studio-mark {
+    background: linear-gradient(transparent 12%, var(--lime) 12% 88%, transparent 88%);
+    padding-inline: 0.15em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  .studio-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border-radius: 999px;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .studio-card {
+    border: 1px solid var(--border);
+    border-radius: 1.5rem;
+    background: #fff;
+  }
+  .studio-float {
+    border: 1px solid rgb(11 42 31 / 0.06);
+    border-radius: 1.5rem;
+    background: #fff;
+    box-shadow:
+      0 2px 4px rgb(6 56 38 / 0.05),
+      0 24px 48px -16px rgb(6 56 38 / 0.25);
+  }
+
+  /* The lime ball that ends the wordmark, lit from the top left */
+  .studio-ball {
+    position: relative;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 32% 28%, #fbffe6 0, rgb(251 255 230 / 0) 34%),
+      radial-gradient(circle at 50% 50%, #e3f78a 0, #cbe85a 62%, #a9c93a 100%);
+    box-shadow:
+      inset -0.06em -0.08em 0.14em rgb(80 110 10 / 0.35),
+      0 0 0 0.035em #fff,
+      0 0 0 0.05em var(--forest);
+  }
+
+
+  .studio-code {
+    overflow-x: auto;
+    border-radius: 1.25rem;
+    background: var(--forest-deep);
+    color: #dbeee3;
+    padding: 1.25rem 1.5rem;
+    font-family: var(--code-face);
+    font-size: 0.78rem;
+    line-height: 1.7;
+  }
+}
+
+/* Form fields: soft, rounded, quiet until focused. Outside the layers so they win over ShadCN's utilities. */
+.studio-form [data-slot='input'],
+.studio-form [data-slot='textarea'] {
+  border-radius: 0.875rem;
+  background: var(--muted);
+  border-color: transparent;
+  padding-inline: 0.9rem;
+  font-size: 1rem;
+}
+.studio-form [data-slot='input'] {
+  height: 2.75rem;
+}
+.studio-form [data-slot='input']:focus-visible,
+.studio-form [data-slot='textarea']:focus-visible {
+  background: #fff;
+  border-color: var(--leaf);
+}
+.studio-form [data-slot='button'] {
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .studio-rise {
+    animation: studio-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  @keyframes studio-rise {
+    from {
+      opacity: 0;
+      transform: translateY(1.25rem);
+    }
+  }
+}
